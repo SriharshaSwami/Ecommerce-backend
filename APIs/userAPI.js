@@ -7,6 +7,13 @@ import { hash, compare } from 'bcryptjs'
 //Create mini server
 export const userApp = exp.Router()
 
+//get all users
+userApp.get('/users', async (req, res) => {
+    let users = await UserModel.find()
+    //send res
+    res.status(200).json({message: "All Users", payload: users})
+})
+
 //create user
 userApp.post('/users', async (req, res) => {
     let newUser = req.body
